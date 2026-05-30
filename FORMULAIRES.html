@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Page de Garde</title>
+</head>
+
+<body>
+
+<a href="TP6_Etape3.html">Retour au Formulaire</a>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilan des séances de conduite</title>
+
+<style>
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #dddddd;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* BARRE DE PROGRESSION */
+.progress-container {
+    width: 100%;
+    background: #eee;
+    border-radius: 20px;
+    height: 25px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    text-align: center;
+    color: white;
+    line-height: 25px;
+    transition: 0.4s;
+}
+</style>
+
+<script>
+
+//references
+
+let meteos=[{"idMeteo":1,"meteo":"soleil"},{"idMeteo":2,"meteo":"pluie"},{"idMeteo":3,"meteo":"brume"},{"idMeteo":4,"meteo":"gèle"}];
+
+let etatsEleve=[{"idEtatEleve":1,"etat":"a peur"},{"idEtatEleve":2,"etat":"confiant"},{"idEtatEleve":3,"etat":"confus"}];
+
+let trafics=[{"idTraffic":1,"traffic":"Modere"},{"idTraffic":2,"traffic":"Fort"},{"idTraffic":3,"traffic":"Faible"}];
+
+let routes=[{"idRoute ":1,"TypeRoute":"Autoroute"},{"idRoute":2,"TypeRoute":"Ville"},{"idRoute":3,"TypeRoute":"Compagne"},{"idRoute":4,"TypeRoute":"Nationales"}];
+
+
+// recuperer seances
+let listeExpCond=[];
+
+let dataString=localStorage.getItem('ExpCondList');
+
+if (dataString != null) listeExpCond=JSON.parse(dataString);
+
+
+document.onreadystatechange = function () {
+    if (document.readyState == "complete") {
+        displaySeanceList();
+    }
+};
+
+function displaySeanceList() {
+
+    let distanceTotale = 0;
+    const OBJECTIF_KM = 3000;
+
+    let codeHTML = `
+    
+    <!-- BARRE DE PROGRESSION -->
+    <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID séance</th>
+                <th>Date</th>
+                <th>Distance (km)</th>
+                <th>Heure départ</th>
+                <th>Heure fin</th>
+                <th>Lieu départ</th>
+                <th>Lieu arrivée</th>
+                <th>Erreurs</th>
+                <th>Erreurs éliminatoires</th>
+                <th>Route</th>
+                <th>Trafic</th>
+                <th>Météo</th>
+                <th>État élève</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    listeExpCond.forEach(function(item) {
+
+        distanceTotale += Number(item.distanceParcourue);
+
+        let route =
+            routes.find(r => r.idRoute == item.idRoute)?.TypeRoute || "";
+
+        let traffic =
+            trafics.find(t => t.idTraffic == item.idTraffic)?.traffic || "";
+
+        let meteo =
+            meteos.find(m => m.idMeteo == item.idMeteo)?.meteo || "";
+
+        let etat =
+            etatsEleve.find(e => e.idEtatEleve == item.idEtatEleve)?.etat || "";
+
+        codeHTML += `
+        <tr>
+            <td>${item.id_seance}</td>
+            <td>${item.date_s}</td>
+            <td>${item.distanceParcourue}</td>
+            <td>${item.heur_depart}</td>
+            <td>${item.heur_fin}</td>
+            <td>${item.lieu_depart}</td>
+            <td>${item.lieu_fin}</td>
+            <td>${item.erreures}</td>
+            <td>${item.erreures_eliminatioires}</td>
+            <td>${route}</td>
+            <td>${traffic}</td>
+            <td>${meteo}</td>
+            <td>${etat}</td>
+        </tr>`;
+    });
+
+    codeHTML += `
+        </tbody>
+    </table>
+
+    <p>
+        <strong>Distance totale parcourue :</strong>
+        ${distanceTotale} km
+    </p>
+    `;
+
+    document.getElementById("main").innerHTML = codeHTML;
+
+    // --- BARRE DE PROGRESSION ---
+    let percent = (distanceTotale / OBJECTIF_KM) * 100;
+    if (percent > 100) percent = 100;
+
+    let bar = document.getElementById("bar");
+    bar.style.width = percent + "%";
+    bar.textContent = Math.floor(percent) + "%";
+}
+
+</script>
+
+<h1>Bilan des séances de conduite</h1>
+
+</head>
+<body>
+<nav>
+<a href="javascript:localStorage.removeItem('ExpCondList'); location.reload();">
+Supprimer TOUTES les seances
+</a></nav>
+<section id="main"></section>
+
+</body>
+</html>

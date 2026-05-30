@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Fiche de conduite</title>
+	<link type = "text/css" rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.1.0/ckeditor5.css">
+	<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<style >
+	
+	input, button, textarea, select {width: 150px;display:block;margin-bottom:10px;box-sizing: border-box;}
+
+	/* email correct */
+input:valid{
+border:2px solid green;
+}
+
+/* email incorrect */
+input:invalid{
+border:2px solid red;
+}
+
+.main-container {
+                width: 795px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+
+    *{box-sizing: border-box;}
+
+    body, html{
+      padding:0;
+      margin:0;
+      background:#89bad6;
+      width:100vw;
+      min-height:100vh;
+    }
+
+    header{ background:rgb(242, 240, 194); }
+    article{ background:rgb(48, 178, 72); }
+    nav{ background:rgb(93, 17, 17); }
+    aside{ background:rgb(61, 61, 150); }
+    footer{ background:rgb(219, 182, 68); }
+
+    header, article, nav, aside, footer{
+      border-radius:5px;
+      padding:5px;
+    }
+
+    /* GRID DESKTOP */
+    body{
+      display: grid;
+
+      /* ✔ utilisation de minmax */
+      grid-template-columns: 
+        minmax(120px, 200px) 
+        1fr 
+        minmax(120px, 200px);
+
+      /* ✔ auto et fr */
+      grid-template-rows: 
+        auto 
+        2fr 
+        min-content;
+
+      gap: 10px;
+      padding: 10px;
+    }
+
+    header {
+      grid-column: 1 / -1;
+      grid-row: 1 / 2;
+    }
+
+    nav {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    article{
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+    }
+
+    aside{
+      grid-column: 3 / 4;
+      grid-row: 2 / 3;
+    }
+
+    footer{
+      grid-column: 1 / -1;
+      grid-row: 3 / 4;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width:1200px){
+      body{ 
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, auto);
+
+        grid-template-areas:
+          "header"
+          "article"
+          "nav"
+          "aside"
+          "footer";
+      }
+
+      header { grid-area: header; }
+      article { grid-area: article; }
+      nav { grid-area: nav; }
+      aside { grid-area: aside; }
+      footer { grid-area: footer; }
+    }
+
+  
+
+</style>
+
+
+
+
+</head>
+<body>
+
+    <header>
+    <h1>Fiche de conduite</h1>
+    <p>Suivi de seance de conduite</p>
+  </header>
+
+
+<!--<form action="answer.php" method="get">
+	<input type="text" name="nom" placeholder="nom">
+	<select name="listChoice" size="1">
+		<option>150px </option>
+	</select>
+	<textarea>Gchamp</textarea>
+	<button>button </button>
+</form>	
+
+-->
+
+
+
+<fieldset>
+
+<span class="champ1">ID</span><input type="text" id="id_seance" placeholder="ID" required><br>
+<span class="champ1">jour de conduite</span><input type="date" id="date_s">
+<!--
+<label for="NEIN" >Non</label>
+<input type="radio" name="Premradio" id="NEIN" value="non">
+
+
+
+<label for="si" >Oui</label> cliquer direct sur le text "oui" pour cloquer sur radio
+<input type="radio" name="Premradio" id="si" value="oui">
+
+
+
+
+<label for="option1" >chocolat</label>
+<input type="checkbox" name="PremCheck[]" id="option1" value="chocolat">
+name="nom[]" permet d'avoir 'enssemble des cases cochés SINON prend que la dernieres cochée'
+
+<label for="option2" >fruits</label>
+<input type="checkbox" name="PremCheck[]" id="option2" value="fruits">
+
+<label for="option3" >café</label>
+<input type="checkbox" name="PremCheck[]" id="option3" value="café">
+-->
+</fieldset>
+
+
+<fieldset>
+
+<legend>Distance parcourue</legend>
+
+
+<!--<input type="radio" id="html" name="q1">
+<label for="html">HTML</label>
+
+<input type="radio" id="python" name="q1">
+<label for="python">Python</label>
+
+<input type="radio" id="java" name="q1">
+<label for="java">Java</label>
+-->
+
+
+
+<span class="champ1">Distance</span><input type="number" id="distanceParcourue" placeholder=" en Km" min="0" step="1" required><br>
+<span class="champ1">Heur de Depart</span><input type="text" id="heur_depart"  required><br>
+<span class="champ1">Heur de Fin</span><input type="text" id="heur_fin"  required><br>
+<span class="champ1">Lieu Depart</span><input type="text" id="lieu_depart"  required><br>
+<span class="champ1">Lieu Fin</span><input type="text" id="lieu_fin"  required><br>
+<span class="champ1">Nombre de erreures</span><input type="text" id="erreures"  required><br>
+<span class="champ1">erreures</span><input type="text" id="nb_km"  required><br>
+<span class="champ1">erreures eliminatioires</span><input type="text" id="erreures_eliminatioires"  required><br>
+
+<legend>Type de la Route</legend>
+<select id="idRoute" size="1" >
+    <optgroup label="Type de Route"> </optgroup>
+    <option value="Autoroute">Autoroute</option>
+	<option value="Ville">Ville</option>
+    <option value="Compagne">Compagne</option>
+    <option value="Nationales">Nationale</option>
+
+</select>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Traffic</legend>
+
+<select id="idTraffic" size="1"  >
+    <optgroup label="Traffic"> </optgroup>
+    <option value="Fort">Fort</option>
+	<option value="Modere">Modere</option>
+    <option value="Faible">Faible</option>
+
+</select>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Meteo</legend>
+
+
+<select id="idMeteo" size="1" >
+    <optgroup label="Meteo"> </optgroup>
+    <option value="Soleil">Soleil</option>
+	<option value="Pluie">Pluie</option>
+    <option value="Brume">Brume</option>
+
+</select>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Votre etat mentale lors de la seance</legend>
+
+
+<select id="idEtatEleve" size="1"  >
+    <optgroup label="Etat Mentale"> </optgroup>
+    <option value="Peur">Effrayé</option>
+	<option value="Confiant">Confiant</option>
+    <option value="Confus">Confus</option>
+
+</select>
+
+</fieldset>
+
+
+<!--
+<textarea>Expliquer l'utilité du JAVA</textarea>
+
+
+<div class="main-container">
+            <div id="editor">
+                <p>Coder page qui montre un site simple avec un titre</p>
+            </div>
+		</div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.1.0/ckeditor5.js",
+                    "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.1.0/"
+                }
+            }
+        </script>
+        <script type="module">
+            import {
+                ClassicEditor,
+                Essentials,
+                Paragraph,
+                Bold,
+                Italic,
+                Font
+            } from 'ckeditor5';
+
+            ClassicEditor
+                .create( document.querySelector( '#editor' ), {
+                    plugins: [ Essentials, Paragraph, Bold, Italic, Font ],
+                    toolbar: [
+						'undo', 'redo', '|', 'bold', 'italic', '|',
+						'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
+                    ]
+                } )
+                .then( editor => {
+                    window.editor = editor;
+                } )
+                .catch( error => {
+                    console.error( error );
+                } );
+        </script>
+        <script>
+		        window.onload = function() {
+		            if ( window.location.protocol === "file:" ) {
+		                alert( "This sample requires an HTTP server. Please serve this file with a web server." );
+		            }
+		        };
+		</script>
+	
+
+	<textarea name="editor1"></textarea>
+<script>
+//instance textarea => Editeur de texte enrichi
+theEditor=CKEDITOR.replace( 'editor1' );
+//Ecriture d'un contenu
+codeHTML="<b>commentaires</b>";
+theEditor.setData(codeHTML);
+</script>	
+
+
+<form action="sentData.php" method = "get" > </form>
+
+-->
+    <button>SAVE
+         </button>
+
+</body>
+</html>

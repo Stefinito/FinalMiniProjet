@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Fiche de conduite</title>
+	<link type = "text/css" rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.1.0/ckeditor5.css">
+	<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<style >
+	
+	input, button, textarea, select {width: 150px;display:block;margin-bottom:10px;box-sizing: border-box;}
+
+	/* email correct */
+input:valid{
+border:2px solid green;
+}
+
+/* email incorrect */
+input:invalid{
+border:2px solid red;
+}
+
+.main-container {
+                width: 795px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+
+    *{box-sizing: border-box;}
+
+    body, html{
+      padding:0;
+      margin:0;
+      background:#89bad6;
+      width:100vw;
+      min-height:100vh;
+    }
+
+    header{ background:rgb(242, 240, 194); }
+    article{ background:rgb(48, 178, 72); }
+    nav{ background:rgb(93, 17, 17); }
+    aside{ background:rgb(61, 61, 150); }
+    footer{ background:rgb(219, 182, 68); }
+
+    header, article, nav, aside, footer{
+      border-radius:5px;
+      padding:5px;
+    }
+
+    /* GRID DESKTOP */
+    body{
+      display: grid;
+
+      /* ✔ utilisation de minmax */
+      grid-template-columns: 
+        minmax(120px, 200px) 
+        1fr 
+        minmax(120px, 200px);
+
+      /* ✔ auto et fr */
+      grid-template-rows: 
+        auto 
+        2fr 
+        min-content;
+
+      gap: 10px;
+      padding: 10px;
+    }
+
+    header {
+      grid-column: 1 / -1;
+      grid-row: 1 / 2;
+    }
+
+    nav {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    article{
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+    }
+
+    aside{
+      grid-column: 3 / 4;
+      grid-row: 2 / 3;
+    }
+
+    footer{
+      grid-column: 1 / -1;
+      grid-row: 3 / 4;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width:1200px){
+      body{ 
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(5, auto);
+
+        grid-template-areas:
+          "header"
+          "article"
+          "nav"
+          "aside"
+          "footer";
+      }
+
+      header { grid-area: header; }
+      article { grid-area: article; }
+      nav { grid-area: nav; }
+      aside { grid-area: aside; }
+      footer { grid-area: footer; }
+    }
+
+  
+
+</style>
+
+<script>
+
+let meteoList=[{"idMeteo":1,"meteo":"soleil"},{"idMeteo":2,"meteo":"pluie"},{"idMeteo":3,"meteo":"brume"},{"idMeteo":4,"meteo":"gèle"}];
+
+let etatList=[{"idEtatEleve":1,"etat":"a peur"},{"idEtatEleve":2,"etat":"confiant"},{"idEtatEleve":3,"etat":"confus"}];
+
+let trafficList=[{"idTraffic":1,"traffic":"Modere"},{"idTraffic":2,"traffic":"Fort"},{"idTraffic":3,"traffic":"Faible"}];
+
+let routeList=[{"idRoute ":1,"TypeRoute":"Autoroute"},{"idRoute":2,"TypeRoute":"Ville"},{"idRoute":3,"TypeRoute":"Compagne"},{"idRoute":4,"TypeRoute":"Nationales"}];
+
+
+let listeExpCond=[];
+
+let dataString=localStorage.getItem('ExpCondList');
+
+if (dataString != null) listeExpCond=JSON.parse(dataString);
+
+//trop d'element div = penalité !!!!!!!ATTENTION LORS DE FINAL
+
+function saveSeance(){
+    var theID=document.getElementById("id_seance").value
+    var theJour= document.getElementById("date_s").value
+    var theDistance= document.getElementById("distanceParcourue").value
+    var theHDepart= document.getElementById("heur_depart").value
+    var theHFin= document.getElementById("heur_fin").value
+    var theLDepart= document.getElementById("lieu_depart").value
+    var theLFin= document.getElementById("lieu_fin").value
+    var theError= document.getElementById("erreures").value
+    var theErrorsElim= document.getElementById("erreures_eliminatioires").value
+    var theTypeR= document.getElementById("idRoute").value
+    var theTraffic= document.getElementById("idTraffic").value
+    var theMeteo= document.getElementById("idMeteo").value
+    var theEtatE= document.getElementById("idEtatEleve").value
+  console.log(`id_seance :${theID}, 
+  date seance : ${theDistance}, heur depart : ${theHDepart}, 
+  heur fin : ${theHFin}, lieu depart : ${theLDepart}, lieu fin : ${theLFin},
+  erreures : ${theError}, erreures eliminatoires : ${theErrorsElim},
+  type de la route : ${theTypeR}, dencité du traffic : ${theTraffic},
+  meteo : ${theMeteo}, etat de l'eleve : ${theEtatE} `);
+let idExpCondNew= listeExpCond.lenght+1
+let newExpCond= {
+    "idExpCond" : idExpCondNew,
+    "id_seance" : theID,
+    "date_s" : theJour,
+    "distanceParcourue" : theDistance,
+    "heur_depart" : theHDepart,
+    "heur_fin" : theHFin,
+    "lieu_depart" : theLDepart,
+    "lieu_fin" : theLFin,
+    "erreures" : theError,
+    "erreures_eliminatioires" : theErrorsElim,
+    "idRoute" : theTypeR , 
+    "idTraffic" : theTraffic , 
+    "idMeteo" : theMeteo,
+    "idEtatEleve" : theEtatE
+};
+listeExpCond.push(newExpCond);
+console.log(listeExpCond);
+
+let listeExpCondString = JSON.stringify(listeExpCond);
+
+localStorage.setItem("ExpCondList", listeExpCondString );
+
+document.getElementById("ExpCondForm").reset();
+
+
+
+
+}
+
+</script>
+
+</head>
+<body>
+  
+
+    <header>
+    <h1>Fiche de conduite</h1>
+    <p>Suivi de seance de conduite</p>
+  </header>
+
+<fieldset>
+<br><a href="FORMULAIRES.html">Sommaire des Experiences de Conduite</a></br>
+
+<span class="champ1">ID</span><input type="text" id="id_seance" placeholder="ID" required><br>
+<span class="champ1">jour de conduite</span><input type="date" id="date_s">
+
+</fieldset>
+
+<fieldset>
+
+<legend>Distance parcourue</legend>
+
+
+
+<span class="champ1">Distance</span><input type="number" id="distanceParcourue" placeholder=" en Km" min="0" step="1" required><br>
+<span class="champ1">Heur de Depart</span><input type="text" id="heur_depart"  required><br>
+<span class="champ1">Heur de Fin</span><input type="text" id="heur_fin"  required><br>
+<span class="champ1">Lieu Depart</span><input type="text" id="lieu_depart"  required><br>
+<span class="champ1">Lieu Fin</span><input type="text" id="lieu_fin"  required><br>
+<span class="champ1">Nombre de erreures</span><input type="text" id="erreures"  required><br>
+<span class="champ1">erreures eliminatioires</span><input type="text" id="erreures_eliminatioires"  required><br>
+
+<legend>Type de la Route</legend>
+
+<select id="idRoute" size="1" >
+    <option value="">-- Choose Type de Route -- </option>
+</select><br>
+<script>
+    routeList.forEach(function(item,index){
+        let option = `<option value = "${item.idRoute}">${item.TypeRoute}</option>`;
+        document.getElementById("idRoute").insertAdjacentHTML('beforeend',option);
+    });
+
+</script>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Traffic</legend>
+
+<select id="idTraffic" size="1" >
+    <option value="">-- Choose Type de Traffic -- </option>
+</select><br>
+<script>
+    trafficList.forEach(function(item,index){
+        let option = `<option value = "${item.idTraffic}">${item.traffic}</option>`;
+        document.getElementById("idTraffic").insertAdjacentHTML('beforeend',option);
+    });
+
+</script>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Meteo</legend>
+
+Mateo
+
+<select id="idMeteo" size="1" >
+    <option value="">-- Choose Meteo -- </option>
+</select><br>
+<script>
+    meteoList.forEach(function(item,index){
+        let option = `<option value = "${item.idMeteo}">${item.meteo}</option>`;
+        document.getElementById("idMeteo").insertAdjacentHTML('beforeend',option);
+    });
+
+</script>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Votre etat mentale lors de la seance</legend>
+
+<select id="idEtatEleve" size="1" >
+    <option value="">-- Choose Etat de l'Eleve -- </option>
+</select><br>
+<script>
+    etatList.forEach(function(item,index){
+        let option = `<option value = "${item.idEtatEleve}">${item.etat}</option>`;
+        document.getElementById("idEtatEleve").insertAdjacentHTML('beforeend',option);
+    });
+
+</script>
+
+</fieldset>
+
+
+    <button type="button" onclick="saveSeance()" >
+        SAVE</button>
+        
+
+</body>
+</html>
